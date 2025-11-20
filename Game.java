@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Game {
     private String secretWord;
     private Scanner sc;
-    private final String[] secretsArray = {"march", "spare", "chair", "churn", "ghost", "close", "quick", "clove", "trail", "rails"};
+    private final String[] secretsArray = {"march", "spare", "chair", "churn", "ghost", "close", "quick", "clove", "trail", "rails", "drums", "court", "drive"};
     private String revealed;
     private boolean solved = false;
     private int guesses = 0;
@@ -17,15 +17,15 @@ public class Game {
     }
 
     public void makeGuess(){
-        System.out.println("Please make your guess: ");
+        System.out.println("Please make a five letter guess: ");
         String guess = sc.nextLine();
 
 
         String temp = "";
 
 
-        for (int i = 0; i < 5; i++){
-            if(secretWord.indexOf(guess.substring(i, i+1)) != -1){
+        for (int i = 0; i < guess.length(); i++){
+            if(secretWord.contains(guess.substring(i, i+1))){
                 if (guess.substring(i, i+1).equals(secretWord.substring(i, i+1))){
                     temp += guess.substring(i, i+1);
                 }
