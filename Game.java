@@ -32,6 +32,9 @@ public class Game {
 
 
         for (int i = 0; i < guess.length(); i++){
+            if(guess.length()>5){
+                guess = guess.substring(0,5);
+            }
             if(secretWord.contains(guess.substring(i, i+1))){
                 if (guess.substring(i, i+1).equals(secretWord.substring(i, i+1))){
                     temp += guess.substring(i, i+1);
@@ -43,6 +46,9 @@ public class Game {
             else {
                 temp += "_";
             }
+        }
+        while(temp.length() < 5){
+            temp += "_";
         }
         revealed = temp;
         if (revealed.equals(secretWord)){
